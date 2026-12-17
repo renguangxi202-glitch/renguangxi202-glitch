@@ -13,14 +13,14 @@
 I'm a third-year **preventive medicine** undergraduate learning R in public — building small, reproducible projects at the intersection of **health economics, epidemiology, health statistics and evidence synthesis**. Everything here starts from a real public dataset (or a bundled teaching dataset), is written as scripted R code, and can be reproduced from scratch with one command.
 
 - **Languages & tools:** R (primary), Stata/SPSS basics, Git & GitHub, Markdown
-- **Methods I'm practising:** decision-analytic modelling (Markov models, cost-effectiveness analysis, probabilistic sensitivity analysis), complex-survey analysis (NHANES), multivariable modelling, meta-analysis and meta-regression
+- **Methods I'm practising:** decision-analytic modelling (Markov models, cost-effectiveness analysis, probabilistic sensitivity analysis, value of information, budget impact), complex-survey analysis (NHANES), multivariable modelling, meta-analysis and meta-regression
 - **How I work:** every repository ships a `run_all.R` pipeline, automated sanity checks, CSV result tables, publication-style figures and a bilingual (English + 中文) README
 
 ### Featured projects
 
 | Project | Research question | Methods | Headline finding |
 |---|---|---|---|
-| **[ldct-lung-screening-cea](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea)** | Is annual low-dose CT screening for lung cancer cost-effective? | 4-state Markov model (Well → Localised → Advanced → Dead), 25-year horizon, 3% discounting, half-cycle correction, one-way sensitivity analysis, 2,000-iteration PSA, CEAC & EVPI | ICER ≈ **US$82,400 per QALY gained**; probability of being cost-effective **≈ 70% at $100,000/QALY** |
+| **[ldct-lung-screening-cea](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea)** | Is annual low-dose CT screening for lung cancer cost-effective? | 4-state Markov model, 25-year horizon, 3% discounting, half-cycle correction, one-way/two-way sensitivity, 2,000-iteration PSA, CEAC & EVPI, GAM-based EVPPI, break-even pricing, scenario and 5-year budget impact analysis | ICER ≈ **US$82,400/QALY**; **69.8%** cost-effective at $100,000/QALY; EVPI **$301/person** (population **$142M**); 5-year net budget impact **$32.5M** |
 | **[nhanes-sleep-hypertension](https://github.com/renguangxi202-glitch/nhanes-sleep-hypertension)** | Is sleep duration associated with hypertension among US adults? | NHANES 2017–2018 (n = 4,963), survey design (`svydesign`), weighted Table 1, three-step `svyglm` logistic models, subgroup analyses | **No association after full adjustment** (short sleep OR 0.93, 95% CI 0.78–1.12; long sleep OR 1.03, 0.84–1.26) |
 | **[bcg-meta-analysis](https://github.com/renguangxi202-glitch/bcg-meta-analysis)** | Does BCG vaccination prevent tuberculosis, and does latitude modify its effect? | Random-effects meta-analysis (REML + Knapp–Hartung), prediction intervals, leave-one-out, meta-regression, subgroup analysis, Egger/Begg tests, trim-and-fill | Pooled **RR 0.49 (95% CI 0.33–0.73)**, I² = 92.2%; latitude explains **75.6%** of the heterogeneity (RR ratio 0.75 per 10°, p = 0.005) |
 
@@ -38,7 +38,7 @@ All three projects are **portfolio / learning projects on public or bundled data
 ├── outputs/
 │   ├── tables/   # every number reported in the README, as CSV
 │   └── figures/  # 220-dpi PNG figures used in the README
-├── tests/        # check_outputs.R — automated sanity checks on the generated results
+├── tests/        # check_*.R — automated sanity checks on the generated results
 ├── README.md     # English + 中文: methods, results, limitations, references
 └── LICENSE       # MIT
 ```
@@ -47,7 +47,7 @@ All three projects are **portfolio / learning projects on public or bundled data
 git clone https://github.com/renguangxi202-glitch/<project>.git
 cd <project>
 Rscript R/run_all.R            # reproduces all tables and figures
-Rscript tests/check_outputs.R  # sanity checks
+Rscript tests/check_*.R        # sanity checks
 ```
 
 ### Open-source R ecosystem I learn from
@@ -116,14 +116,14 @@ A reading list of active, well-maintained repositories that shaped how I write R
 我是一名**预防医学**专业的大三本科生，正在用 R 语言边学边做——围绕**卫生经济学、流行病学、卫生统计学与循证合成**，搭建小而完整、可复现的项目。这里的每一个项目都从真实公开数据（或 R 包自带的教学数据集）出发，全部用脚本化 R 代码实现，一条命令即可从头复现。
 
 - **语言与工具：** R（主用）、Stata / SPSS 基础、Git 与 GitHub、Markdown
-- **正在练习的方法：** 决策分析建模（Markov 模型、成本效果分析、概率敏感性分析）、复杂抽样分析（NHANES）、多因素回归建模、meta 分析与 meta 回归
+- **正在练习的方法：** 决策分析建模（Markov 模型、成本效果分析、概率敏感性分析、信息价值、预算影响分析）、复杂抽样分析（NHANES）、多因素回归建模、meta 分析与 meta 回归
 - **工作方式：** 每个仓库都配有 `run_all.R` 一键流程、自动化合理性检查、CSV 结果表、出版级图表，以及中英双语 README
 
 ### 代表项目
 
 | 项目 | 研究问题 | 方法 | 主要结果 |
 |---|---|---|---|
-| **[ldct-lung-screening-cea](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea)** | 每年一次低剂量 CT 肺癌筛查是否具有成本效果？ | 4 状态 Markov 模型（健康 → 局限期 → 进展期 → 死亡）、25 年时间跨度、3% 贴现、半周期校正、单因素敏感性分析、2000 次概率敏感性分析、CEAC 与 EVPI | 增量成本效果比 **约 82,400 美元/QALY**；在 10 万美元/QALY 阈值下具有成本效果的概率 **约 70%** |
+| **[ldct-lung-screening-cea](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea)** | 每年一次低剂量 CT 肺癌筛查是否具有成本效果？ | 4 状态 Markov 模型、25 年时间跨度、3% 贴现、半周期校正、单因素/二维敏感性分析、2000 次 PSA、CEAC 与 EVPI、GAM 元模型 EVPPI、盈亏平衡价格、情景分析与 5 年预算影响分析 | 增量成本效果比 **约 82,400 美元/QALY**；10 万美元/QALY 阈值下具有成本效果的概率 **69.8%**；EVPI **301 美元/人**（人群 **1.42 亿美元**）；5 年净预算影响 **3,250 万美元** |
 | **[nhanes-sleep-hypertension](https://github.com/renguangxi202-glitch/nhanes-sleep-hypertension)** | 美国成年人的睡眠时长与高血压是否相关？ | NHANES 2017–2018（n = 4,963）、复杂抽样设计（`svydesign`）、加权 Table 1、三步 `svyglm` logistic 模型、亚组分析 | 完全调整后**无统计学关联**（短睡眠 OR 0.93，95% CI 0.78–1.12；长睡眠 OR 1.03，0.84–1.26） |
 | **[bcg-meta-analysis](https://github.com/renguangxi202-glitch/bcg-meta-analysis)** | 卡介苗接种能否预防结核病？纬度是否修饰其效果？ | 随机效应 meta 分析（REML + Knapp–Hartung）、预测区间、leave-one-out、meta 回归、亚组分析、Egger/Begg 检验、剪补法 | 合并 **RR 0.49（95% CI 0.33–0.73）**，I² = 92.2%；纬度解释了 **75.6%** 的异质性（每 10 度 RR 比值 0.75，p = 0.005） |
 
@@ -141,7 +141,7 @@ A reading list of active, well-maintained repositories that shaped how I write R
 ├── outputs/
 │   ├── tables/   # README 中出现的每一个数字，均以 CSV 存盘
 │   └── figures/  # README 中使用的 220 dpi PNG 图
-├── tests/        # check_outputs.R —— 对生成结果的自动化合理性检查
+├── tests/        # check_*.R —— 对生成结果的自动化合理性检查
 ├── README.md     # 中英双语：方法、结果、局限性、参考文献
 └── LICENSE       # MIT
 ```
@@ -150,7 +150,7 @@ A reading list of active, well-maintained repositories that shaped how I write R
 git clone https://github.com/renguangxi202-glitch/<项目>.git
 cd <项目>
 Rscript R/run_all.R            # 复现全部表格与图
-Rscript tests/check_outputs.R  # 合理性检查
+Rscript tests/check_*.R        # 合理性检查
 ```
 
 ### 我学习中参考的开源 R 生态
