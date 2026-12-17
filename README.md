@@ -1,0 +1,211 @@
+# Antide — Preventive Medicine × R × Health Economics
+
+<img src="assets/banner.png" alt="Antide — Preventive Medicine · R · Health Economics" width="100%">
+
+[English](#english) | [中文](#中文)
+
+---
+
+## English
+
+### Hi, I'm Antide
+
+I'm a third-year **preventive medicine** undergraduate learning R in public — building small, reproducible projects at the intersection of **health economics, epidemiology, health statistics and evidence synthesis**. Everything here starts from a real public dataset (or a bundled teaching dataset), is written as scripted R code, and can be reproduced from scratch with one command.
+
+- **Languages & tools:** R (primary), Stata/SPSS basics, Git & GitHub, Markdown
+- **Methods I'm practising:** decision-analytic modelling (Markov models, cost-effectiveness analysis, probabilistic sensitivity analysis), complex-survey analysis (NHANES), multivariable modelling, meta-analysis and meta-regression
+- **How I work:** every repository ships a `run_all.R` pipeline, automated sanity checks, CSV result tables, publication-style figures and a bilingual (English + 中文) README
+
+### Featured projects
+
+| Project | Research question | Methods | Headline finding |
+|---|---|---|---|
+| **[ldct-lung-screening-cea](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea)** | Is annual low-dose CT screening for lung cancer cost-effective? | 4-state Markov model (Well → Localised → Advanced → Dead), 25-year horizon, 3% discounting, half-cycle correction, one-way sensitivity analysis, 2,000-iteration PSA, CEAC & EVPI | ICER ≈ **US$82,400 per QALY gained**; probability of being cost-effective **≈ 70% at $100,000/QALY** |
+| **[nhanes-sleep-hypertension](https://github.com/renguangxi202-glitch/nhanes-sleep-hypertension)** | Is sleep duration associated with hypertension among US adults? | NHANES 2017–2018 (n = 4,963), survey design (`svydesign`), weighted Table 1, three-step `svyglm` logistic models, subgroup analyses | **No association after full adjustment** (short sleep OR 0.93, 95% CI 0.78–1.12; long sleep OR 1.03, 0.84–1.26) |
+| **[bcg-meta-analysis](https://github.com/renguangxi202-glitch/bcg-meta-analysis)** | Does BCG vaccination prevent tuberculosis, and does latitude modify its effect? | Random-effects meta-analysis (REML + Knapp–Hartung), prediction intervals, leave-one-out, meta-regression, subgroup analysis, Egger/Begg tests, trim-and-fill | Pooled **RR 0.49 (95% CI 0.33–0.73)**, I² = 92.2%; latitude explains **75.6%** of the heterogeneity (RR ratio 0.75 per 10°, p = 0.005) |
+
+| Health economics · cost-effectiveness acceptability | Epidemiology · survey-weighted prevalence | Evidence synthesis · forest plot |
+|:---:|:---:|:---:|
+| [![CEAC and EVPI](assets/ldct_ceac_evpi.png)](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea) | [![Prevalence by sleep duration](assets/nhanes_prevalence.png)](https://github.com/renguangxi202-glitch/nhanes-sleep-hypertension) | [![Forest plot of BCG trials](assets/bcg_forest.png)](https://github.com/renguangxi202-glitch/bcg-meta-analysis) |
+
+All three projects are **portfolio / learning projects on public or bundled data** — they practise an end-to-end workflow and should not be read as clinical or policy recommendations.
+
+### How each repository is organised
+
+```
+<project>/
+├── R/            # numbered scripts (01_…, 02_…, …, run_all.R) — one command reproduces everything
+├── outputs/
+│   ├── tables/   # every number reported in the README, as CSV
+│   └── figures/  # 220-dpi PNG figures used in the README
+├── tests/        # check_outputs.R — automated sanity checks on the generated results
+├── README.md     # English + 中文: methods, results, limitations, references
+└── LICENSE       # MIT
+```
+
+```bash
+git clone https://github.com/renguangxi202-glitch/<project>.git
+cd <project>
+Rscript R/run_all.R            # reproduces all tables and figures
+Rscript tests/check_outputs.R  # sanity checks
+```
+
+### Open-source R ecosystem I learn from
+
+A reading list of active, well-maintained repositories that shaped how I write R for public health and health economics.
+
+**Health economics & decision modelling**
+- [hesim-dev/hesim](https://github.com/hesim-dev/hesim) — health economic simulation modelling and decision analysis
+- [n8thangreen/health_economics_R_packages](https://github.com/n8thangreen/health_economics_R_packages) — curated list of health economics R packages
+- [giabaio/survHE](https://github.com/giabaio/survHE) — survival analysis for health economic evaluation (frequentist + Bayesian)
+- [hesim-dev/rcea](https://github.com/hesim-dev/rcea) — applied cost-effectiveness analysis in R, with worked course materials
+- [Excel-R-tutorials/Markov-model-introduction](https://github.com/Excel-R-tutorials/Markov-model-introduction) — Markov models in R for Excel users
+- [Health-Economics-in-R/QALY](https://github.com/Health-Economics-in-R/QALY) — discounted cost and QALY calculation
+- [Health-Economics-in-R/CEdecisiontree](https://github.com/Health-Economics-in-R/CEdecisiontree) — lightweight cost-effectiveness analysis with decision trees
+- [tristansnowsill/R-ENaBL](https://github.com/tristansnowsill/R-ENaBL) — R implementation of the ENaBL lung-cancer screening health economic model
+- [Roche/Global-HTA-Evidence-Open](https://github.com/Roche/Global-HTA-Evidence-Open) — R packages supporting health technology assessment
+
+**Epidemiology & public health**
+- [EpiModel/EpiModel](https://github.com/EpiModel/EpiModel) — mathematical modelling of infectious disease dynamics
+- [epinowcast/epinowcast](https://github.com/epinowcast/epinowcast) — Bayesian real-time infectious disease surveillance and nowcasting
+- [ropensci/fingertipsR](https://github.com/ropensci/fingertipsR) — R interface to England's Fingertips public health data
+- [CDCgov/EPHTrackR](https://github.com/CDCgov/EPHTrackR) — R interface to the CDC National Public Health Tracking Network API
+- [msberends/AMR](https://github.com/msberends/AMR) — antimicrobial resistance data analysis with evidence-based methods
+- [Public-Health-Scotland/phsmethods](https://github.com/Public-Health-Scotland/phsmethods) — standardised public health methods in R
+- [appliedepi-archive/epirhandbook_data](https://github.com/appliedepi-archive/epirhandbook_data) — data for the *Epidemiology R Handbook*
+- [lindbrook/cholera](https://github.com/lindbrook/cholera) — John Snow's 1854 cholera map as an R package (a classic)
+
+**Health statistics & biostatistics**
+- [ddsjoberg/gtsummary](https://github.com/ddsjoberg/gtsummary) — presentation-ready summary and analytic result tables
+- [kaz-yos/tableone](https://github.com/kaz-yos/tableone) — "Table 1" for baseline characteristics, with survey and weighting support
+- [easystats/easystats](https://github.com/easystats/easystats) — a unified framework of statistical packages
+- [bcaffo/MathematicsBiostatisticsBootCamp2](https://github.com/bcaffo/MathematicsBiostatisticsBootCamp2) — mathematical biostatistics course code
+- [muschellij2/biostatmethods](https://github.com/muschellij2/biostatmethods) — data and code for methods in biostatistics
+- [tlverse/tlverse-handbook](https://github.com/tlverse/tlverse-handbook) — Targeted Learning causal data science handbook
+- [keaven/gsDesign](https://github.com/keaven/gsDesign) — group sequential design for clinical trials
+
+**NHANES & survey data analysis**
+- [SilentSpringInstitute/RNHANES](https://github.com/SilentSpringInstitute/RNHANES) — importing and analysing CDC NHANES data
+- [cjendres1/nhanes](https://github.com/cjendres1/nhanes) — `nhanesA`: browse and retrieve NHANES data
+- [john-m-burleson/NHANES-R-Programming](https://github.com/john-m-burleson/NHANES-R-Programming) — NHANES analysis with R
+- [jamesjiadazhan/dietaryindex](https://github.com/jamesjiadazhan/dietaryindex) — dietary indices for NHANES and other dietary assessments
+
+**Systematic review & meta-analysis**
+- [wviechtb/metafor](https://github.com/wviechtb/metafor) — the meta-analysis package used in `bcg-meta-analysis`
+- [MathiasHarrer/Doing-Meta-Analysis-in-R](https://github.com/MathiasHarrer/Doing-Meta-Analysis-in-R) — code for *Doing Meta-Analysis with R: A Hands-On Guide*
+- [guido-s/meta](https://github.com/guido-s/meta) — R package `meta` for binary and continuous outcomes
+- [prisma-flowdiagram/PRISMA2020](https://github.com/prisma-flowdiagram/PRISMA2020) — PRISMA 2020 flow diagrams
+- [nealhaddaway/citationchaser](https://github.com/nealhaddaway/citationchaser) — forward and backward citation chasing
+- [elizagrames/litsearchr](https://github.com/elizagrames/litsearchr) — systematic-review search terms from keyword co-occurrence networks
+
+**Foundations**
+- [hadley/r4ds](https://github.com/hadley/r4ds) — *R for Data Science*
+- [rstudio/rmarkdown](https://github.com/rstudio/rmarkdown) — dynamic documents for R
+
+### Contact
+
+- GitHub issues on any repository above are welcome.
+- `renguangxi202@gmail.com`
+
+---
+
+## 中文
+
+### 你好，我是 Antide
+
+我是一名**预防医学**专业的大三本科生，正在用 R 语言边学边做——围绕**卫生经济学、流行病学、卫生统计学与循证合成**，搭建小而完整、可复现的项目。这里的每一个项目都从真实公开数据（或 R 包自带的教学数据集）出发，全部用脚本化 R 代码实现，一条命令即可从头复现。
+
+- **语言与工具：** R（主用）、Stata / SPSS 基础、Git 与 GitHub、Markdown
+- **正在练习的方法：** 决策分析建模（Markov 模型、成本效果分析、概率敏感性分析）、复杂抽样分析（NHANES）、多因素回归建模、meta 分析与 meta 回归
+- **工作方式：** 每个仓库都配有 `run_all.R` 一键流程、自动化合理性检查、CSV 结果表、出版级图表，以及中英双语 README
+
+### 代表项目
+
+| 项目 | 研究问题 | 方法 | 主要结果 |
+|---|---|---|---|
+| **[ldct-lung-screening-cea](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea)** | 每年一次低剂量 CT 肺癌筛查是否具有成本效果？ | 4 状态 Markov 模型（健康 → 局限期 → 进展期 → 死亡）、25 年时间跨度、3% 贴现、半周期校正、单因素敏感性分析、2000 次概率敏感性分析、CEAC 与 EVPI | 增量成本效果比 **约 82,400 美元/QALY**；在 10 万美元/QALY 阈值下具有成本效果的概率 **约 70%** |
+| **[nhanes-sleep-hypertension](https://github.com/renguangxi202-glitch/nhanes-sleep-hypertension)** | 美国成年人的睡眠时长与高血压是否相关？ | NHANES 2017–2018（n = 4,963）、复杂抽样设计（`svydesign`）、加权 Table 1、三步 `svyglm` logistic 模型、亚组分析 | 完全调整后**无统计学关联**（短睡眠 OR 0.93，95% CI 0.78–1.12；长睡眠 OR 1.03，0.84–1.26） |
+| **[bcg-meta-analysis](https://github.com/renguangxi202-glitch/bcg-meta-analysis)** | 卡介苗接种能否预防结核病？纬度是否修饰其效果？ | 随机效应 meta 分析（REML + Knapp–Hartung）、预测区间、leave-one-out、meta 回归、亚组分析、Egger/Begg 检验、剪补法 | 合并 **RR 0.49（95% CI 0.33–0.73）**，I² = 92.2%；纬度解释了 **75.6%** 的异质性（每 10 度 RR 比值 0.75，p = 0.005） |
+
+| 卫生经济学 · 成本效果可接受曲线 | 流行病学 · 加权患病率 | 循证合成 · 森林图 |
+|:---:|:---:|:---:|
+| [![CEAC 与 EVPI](assets/ldct_ceac_evpi.png)](https://github.com/renguangxi202-glitch/ldct-lung-screening-cea) | [![按睡眠时长的加权患病率](assets/nhanes_prevalence.png)](https://github.com/renguangxi202-glitch/nhanes-sleep-hypertension) | [![BCG 试验森林图](assets/bcg_forest.png)](https://github.com/renguangxi202-glitch/bcg-meta-analysis) |
+
+以上三个项目均为基于公开数据或 R 包自带数据的**作品集 / 学习项目**，用于练习端到端研究流程，不应视为临床或政策建议。
+
+### 仓库组织方式
+
+```
+<项目>/
+├── R/            # 编号脚本（01_…、02_…、…、run_all.R）—— 一条命令复现全部结果
+├── outputs/
+│   ├── tables/   # README 中出现的每一个数字，均以 CSV 存盘
+│   └── figures/  # README 中使用的 220 dpi PNG 图
+├── tests/        # check_outputs.R —— 对生成结果的自动化合理性检查
+├── README.md     # 中英双语：方法、结果、局限性、参考文献
+└── LICENSE       # MIT
+```
+
+```bash
+git clone https://github.com/renguangxi202-glitch/<项目>.git
+cd <项目>
+Rscript R/run_all.R            # 复现全部表格与图
+Rscript tests/check_outputs.R  # 合理性检查
+```
+
+### 我学习中参考的开源 R 生态
+
+以下是一份活跃、维护良好的仓库阅读清单，它们影响了我在公共卫生与卫生经济学中写 R 的方式。
+
+**卫生经济学与决策建模**
+- [hesim-dev/hesim](https://github.com/hesim-dev/hesim) — 卫生经济学仿真建模与决策分析
+- [n8thangreen/health_economics_R_packages](https://github.com/n8thangreen/health_economics_R_packages) — 卫生经济学 R 包精选清单
+- [giabaio/survHE](https://github.com/giabaio/survHE) — 卫生经济学评价中的生存分析（频率派 + 贝叶斯）
+- [hesim-dev/rcea](https://github.com/hesim-dev/rcea) — 用 R 做应用型成本效果分析的课程材料
+- [Excel-R-tutorials/Markov-model-introduction](https://github.com/Excel-R-tutorials/Markov-model-introduction) — 面向 Excel 用户的 R 语言 Markov 模型入门
+- [Health-Economics-in-R/QALY](https://github.com/Health-Economics-in-R/QALY) — 考虑贴现的成本与 QALY 计算
+- [Health-Economics-in-R/CEdecisiontree](https://github.com/Health-Economics-in-R/CEdecisiontree) — 基于决策树的轻量成本效果分析
+- [tristansnowsill/R-ENaBL](https://github.com/tristansnowsill/R-ENaBL) — 肺癌筛查卫生经济学模型 ENaBL 的 R 实现
+- [Roche/Global-HTA-Evidence-Open](https://github.com/Roche/Global-HTA-Evidence-Open) — 支持卫生技术评估（HTA）的 R 包合集
+
+**流行病学与公共卫生**
+- [EpiModel/EpiModel](https://github.com/EpiModel/EpiModel) — 传染病动力学的数学建模
+- [epinowcast/epinowcast](https://github.com/epinowcast/epinowcast) — 贝叶斯实时传染病监测与 nowcasting
+- [ropensci/fingertipsR](https://github.com/ropensci/fingertipsR) — 英国 Fingertips 公共卫生数据接口
+- [CDCgov/EPHTrackR](https://github.com/CDCgov/EPHTrackR) — 美国 CDC 国家公共卫生追踪网络 API 的 R 接口
+- [msberends/AMR](https://github.com/msberends/AMR) — 基于循证方法的抗菌药物耐药数据分析
+- [Public-Health-Scotland/phsmethods](https://github.com/Public-Health-Scotland/phsmethods) — 标准化的公共卫生分析方法
+- [appliedepi-archive/epirhandbook_data](https://github.com/appliedepi-archive/epirhandbook_data) — 《Epidemiology R Handbook》配套数据
+- [lindbrook/cholera](https://github.com/lindbrook/cholera) — 约翰·斯诺 1854 年霍乱地图（经典案例的 R 包实现）
+
+**卫生统计与生物统计**
+- [ddsjoberg/gtsummary](https://github.com/ddsjoberg/gtsummary) — 可直接发表的汇总表与结果表
+- [kaz-yos/tableone](https://github.com/kaz-yos/tableone) — 基线特征 "Table 1"，支持复杂抽样与加权
+- [easystats/easystats](https://github.com/easystats/easystats) — 统一的统计建模工具框架
+- [bcaffo/MathematicsBiostatisticsBootCamp2](https://github.com/bcaffo/MathematicsBiostatisticsBootCamp2) — 数理生物统计课程代码
+- [muschellij2/biostatmethods](https://github.com/muschellij2/biostatmethods) — 生物统计方法的数据与代码
+- [tlverse/tlverse-handbook](https://github.com/tlverse/tlverse-handbook) — Targeted Learning 因果数据科学手册
+- [keaven/gsDesign](https://github.com/keaven/gsDesign) — 临床试验成组序贯设计
+
+**NHANES 与复杂抽样数据分析**
+- [SilentSpringInstitute/RNHANES](https://github.com/SilentSpringInstitute/RNHANES) — 导入与分析 CDC NHANES 数据
+- [cjendres1/nhanes](https://github.com/cjendres1/nhanes) — `nhanesA`：浏览与获取 NHANES 数据
+- [john-m-burleson/NHANES-R-Programming](https://github.com/john-m-burleson/NHANES-R-Programming) — 用 R 分析 NHANES 数据
+- [jamesjiadazhan/dietaryindex](https://github.com/jamesjiadazhan/dietaryindex) — 面向 NHANES 等膳食评估的膳食指数计算
+
+**系统综述与 Meta 分析**
+- [wviechtb/metafor](https://github.com/wviechtb/metafor) — `bcg-meta-analysis` 使用的 meta 分析包
+- [MathiasHarrer/Doing-Meta-Analysis-in-R](https://github.com/MathiasHarrer/Doing-Meta-Analysis-in-R) — 《Doing Meta-Analysis with R: A Hands-On Guide》配套代码
+- [guido-s/meta](https://github.com/guido-s/meta) — 二分类与连续型结局的 `meta` 包
+- [prisma-flowdiagram/PRISMA2020](https://github.com/prisma-flowdiagram/PRISMA2020) — 绘制 PRISMA 2020 流程图
+- [nealhaddaway/citationchaser](https://github.com/nealhaddaway/citationchaser) — 前向与后向引文追踪
+- [elizagrames/litsearchr](https://github.com/elizagrames/litsearchr) — 基于关键词共现网络的系统检索式构建
+
+**基础**
+- [hadley/r4ds](https://github.com/hadley/r4ds) — 《R for Data Science》
+- [rstudio/rmarkdown](https://github.com/rstudio/rmarkdown) — R 动态文档
+
+### 联系方式
+
+- 欢迎在以上任意仓库提 Issue。
+- `renguangxi202@gmail.com`
